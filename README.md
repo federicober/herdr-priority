@@ -1,6 +1,6 @@
 # Agent Priority for Herdr
 
-Sort the built-in Agents sidebar High → Normal → Low. Ties use Herdr status, then workspace, tab and pane order. Requires Herdr 0.9.5+ and Python 3.9+ on macOS or Linux. The plugin has no runtime dependencies outside Python's standard library.
+Sort the built-in Agents sidebar High → Normal → Low. Within each priority, agents needing input come first, followed by recently finished agents, working agents, idle agents, and agents with unknown status. Newer state changes come first within each group; workspace, tab and pane order resolve remaining ties. Requires Herdr 0.9.5+ and Python 3.9+ on macOS or Linux. The plugin has no runtime dependencies outside Python's standard library.
 
 ## Install and use
 

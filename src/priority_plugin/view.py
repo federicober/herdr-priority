@@ -22,6 +22,8 @@ def sync(state, agents, call):
 def set_view(call):
     call('agent.view.set', {'source': SOURCE, 'label': 'Priority', 'sort': [
         {'field': {'token': TOKEN}, 'order': 'asc'},
+        {'field': 'attention', 'order': 'desc'},
+        {'field': 'state_change_seq', 'order': 'desc'},
         *({'field': field, 'order': 'asc'} for field in
-          ('status', 'workspace_order', 'tab_order', 'pane_order')),
+          ('workspace_order', 'tab_order', 'pane_order')),
     ]})

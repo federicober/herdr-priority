@@ -47,7 +47,14 @@ def test_socket_integration():
         run('event')
         assert agents[2]['tokens'] == {'herdr_priority': '10', 'herdr_priority_label': 'NORMAL'}
         view = next(r for r in requests if r['method'] == 'agent.view.set')
-        assert [s['field'] for s in view['params']['sort']] == [{'token':'herdr_priority'}, 'status', 'workspace_order', 'tab_order', 'pane_order']
+        assert view['params']['sort'] == [
+            {'field': {'token': 'herdr_priority'}, 'order': 'asc'},
+            {'field': 'attention', 'order': 'desc'},
+            {'field': 'state_change_seq', 'order': 'desc'},
+            {'field': 'workspace_order', 'order': 'asc'},
+            {'field': 'tab_order', 'order': 'asc'},
+            {'field': 'pane_order', 'order': 'asc'},
+        ]
         run('high')
         run('low', HERDR_PLUGIN_CONTEXT_JSON=json.dumps({'focused_pane_id': 'w1:p2'}))
         assert [a['tokens']['herdr_priority'] for a in agents] == ['00', '20', '10']
