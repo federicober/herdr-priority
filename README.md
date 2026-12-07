@@ -25,6 +25,34 @@ Herdr allows one custom Agents view: **apply replaces the current view**. Anothe
 
 Priorities follow reported conversation IDs across restarts and moves. Without a conversation ID, priority is temporary and resets when a new agent is detected or a server starts; assign it again if a conversation ID appears later. Servers share plugin state, so startup clears temporary assignments across sessions. A new agent may briefly sort last until its lifecycle hook runs.
 
+## Suggested keybindings
+
+Add these optional bindings to Herdr's `config.toml` to set the focused agent's priority or cycle through the options:
+
+```toml
+[[keys.command]]
+key = "prefix+shift+h"
+type = "plugin_action"
+command = "herdr.priority.high"
+
+[[keys.command]]
+key = "prefix+shift+m"
+type = "plugin_action"
+command = "herdr.priority.normal"
+
+[[keys.command]]
+key = "prefix+shift+l"
+type = "plugin_action"
+command = "herdr.priority.low"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "plugin_action"
+command = "herdr.priority.cycle"
+```
+
+Run `herdr server reload-config` after editing the config.
+
 ## Show the priority
 
 Optionally add the label to the default expanded sidebar rows in Herdr's `config.toml`:
