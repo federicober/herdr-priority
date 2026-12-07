@@ -1,0 +1,65 @@
+id = "herdr.priority"
+name = "Agent Priority"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Sort agents by conversation priority"
+platforms = ["linux", "macos"]
+
+[[startup]]
+command = ["python3", "src/priority.py", "startup"]
+
+[[actions]]
+id = "high"
+title = "Priority: High"
+contexts = ["pane"]
+command = ["python3", "src/priority.py", "high"]
+
+[[actions]]
+id = "normal"
+title = "Priority: Normal (reset)"
+contexts = ["pane"]
+command = ["python3", "src/priority.py", "normal"]
+
+[[actions]]
+id = "low"
+title = "Priority: Low"
+contexts = ["pane"]
+command = ["python3", "src/priority.py", "low"]
+
+[[actions]]
+id = "cycle"
+title = "Priority: Cycle"
+contexts = ["pane"]
+command = ["python3", "src/priority.py", "cycle"]
+
+[[actions]]
+id = "apply"
+title = "Priority: Apply sidebar sorting"
+contexts = ["global"]
+command = ["python3", "src/priority.py", "apply"]
+
+[[actions]]
+id = "clear"
+title = "Priority: Clear sidebar sorting"
+contexts = ["global"]
+command = ["python3", "src/priority.py", "clear"]
+
+[[events]]
+on = "pane.created"
+command = ["python3", "src/priority.py", "event"]
+
+[[events]]
+on = "pane.updated"
+command = ["python3", "src/priority.py", "event"]
+
+[[events]]
+on = "pane.agent_detected"
+command = ["python3", "src/priority.py", "event"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["python3", "src/priority.py", "event"]
+
+[[events]]
+on = "pane.moved"
+command = ["python3", "src/priority.py", "event"]
